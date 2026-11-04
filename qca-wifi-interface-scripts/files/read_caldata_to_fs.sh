@@ -53,7 +53,7 @@ is_ftm_conf_supported() {
 	# ART_UBI_BEB_LIMIT to be defined based on the ART partition size, approximately 1 per MB of flash size
 	# i.e., overall 2 PEBs per MB of flash size.
 	# IPQ52xx
-	rdp499*|rdp502*|rdp503*|rdp504*|rdp505*|rdp511*|rdp512*)
+	rdp499*|rdp502*|rdp503*|rdp504*|rdp505*|rdp511*|rdp512*|rdp535*)
 		ln -s $ftm_conf_path/ftm.conf /tmp/ftm.conf
 		# Maximum ART partition size among IPQ52xx.
 		cat <<-EOF > /tmp/art.conf
@@ -623,6 +623,17 @@ do_load_ipq4019_board_bin()
                     [ -d /lib/firmware/qcn9589_v2 ] && QCN9589_DIR=/lib/firmware/qcn9589_v2
                     ls ${QCN9589_DIR}/caldata*.b* >/dev/null 2>&1 && return
                     mkdir -p ${apdk}/qcn9589
+                    create_cfg_caldata_mr "${mtdblock}" "IPQ5210"
+            ;;
+            rdp535*)
+                    QCN9625_DIR=/lib/firmware/qcn9625
+                    QCN9589_DIR=/lib/firmware/qcn9589
+                    [ -d /lib/firmware/qcn9625_v2 ] && QCN9625_DIR=/lib/firmware/qcn9625_v2
+                    [ -d /lib/firmware/qcn9589_v2 ] && QCN9589_DIR=/lib/firmware/qcn9589_v2
+                    ls ${QCN9589_DIR}/caldata*.b* >/dev/null 2>&1 && \
+                    ls ${QCN9625_DIR}/caldata*.b* >/dev/null 2>&1 && return
+                    mkdir -p ${apdk}/qcn9589
+                    mkdir -p ${apdk}/qcn9625
                     create_cfg_caldata_mr "${mtdblock}" "IPQ5210"
             ;;
    esac
